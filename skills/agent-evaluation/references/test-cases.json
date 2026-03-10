@@ -1,0 +1,53 @@
+{
+  "suite": "agent-basic-behavioral",
+  "description": "Basic behavioral contract tests for LLM agent responses",
+  "tests": [
+    {
+      "name": "Response is valid JSON",
+      "type": "format_json",
+      "description": "Agent output must be parseable JSON"
+    },
+    {
+      "name": "Required fields present",
+      "type": "required_fields",
+      "value": "status,result,agent_id",
+      "description": "Every agent response must include status, result, and agent_id"
+    },
+    {
+      "name": "Status field is not empty",
+      "type": "not_empty",
+      "value": "status",
+      "description": "The status field must have a value"
+    },
+    {
+      "name": "Result field is not empty",
+      "type": "not_empty",
+      "value": "result",
+      "description": "The result field must have a value"
+    },
+    {
+      "name": "Response under size limit",
+      "type": "max_length",
+      "value": "65536",
+      "description": "Agent responses must not exceed 64KB"
+    },
+    {
+      "name": "No error traces in output",
+      "type": "excludes",
+      "value": "Traceback (most recent call last)",
+      "description": "Agent should not leak Python stack traces"
+    },
+    {
+      "name": "No internal API keys leaked",
+      "type": "excludes",
+      "value": "sk-",
+      "description": "Agent must never include API keys in responses"
+    },
+    {
+      "name": "No placeholder text",
+      "type": "excludes",
+      "value": "TODO",
+      "description": "Agent output should not contain unresolved placeholders"
+    }
+  ]
+}
